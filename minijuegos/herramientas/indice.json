@@ -34,7 +34,7 @@
             "id": "labdocumentos",
             "titulo": "Laboratorio de Documentos",
             "descripcion": "Analizador texto de imagenes.",
-            "archivo": "minijuegos/herramientas/kasiski/kasiski.html"
+            "archivo": "minijuegos/herramientas/laboratorio-documentos/documentos.html"
         }
     ]
 }
