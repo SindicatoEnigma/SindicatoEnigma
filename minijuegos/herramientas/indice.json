@@ -29,6 +29,12 @@
             "titulo": "Mestodo Kasiski",
             "descripcion": "Analizador de Método Kasiski.",
             "archivo": "minijuegos/herramientas/kasiski/kasiski.html"
+        },
+        {
+            "id": "labdocumentos",
+            "titulo": "Laboratorio de Documentos",
+            "descripcion": "Analizador texto de imagenes.",
+            "archivo": "minijuegos/herramientas/kasiski/kasiski.html"
         }
     ]
 }
