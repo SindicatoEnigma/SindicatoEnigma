@@ -32,6 +32,22 @@ function normalizarCaracter(caracter) {
   return caracter.toLocaleUpperCase("es");
 }
 
+// Normaliza letras para el modo "Solo letras".
+// Elimina tildes, pero conserva la Ñ como letra independiente.
+function normalizarLetra(caracter) {
+  const descompuesto = caracter.normalize("NFD");
+
+  const base = descompuesto[0].toLocaleUpperCase("es");
+
+  if (base === "N" && descompuesto.includes("\u0303")) {
+    return "Ñ";
+  }
+
+  return descompuesto
+    .replace(/\p{M}/gu, "")
+    .toLocaleUpperCase("es");
+}
+
 // Comprueba si un grafema es una letra.
 function esLetra(caracter) {
   return /^\p{L}\p{M}*$/u.test(caracter);
@@ -57,11 +73,22 @@ function mostrarSecuencia(secuencia) {
 
 // Prepara el texto para el análisis de frecuencias.
 function prepararTexto(texto, modalidad) {
-  let caracteres = separarCaracteres(texto.normalize("NFC"));
 
+  // MODO SOLO LETRAS:
+  // Cada palabra se convierte en un grupo independiente.
+  // Los espacios, signos y puntuación separan las secuencias.
   if (modalidad === "letras") {
-    caracteres = caracteres.filter(esLetra);
+    const palabras = texto.normalize("NFC")
+      .match(/\p{L}[\p{L}\p{M}]*/gu) || [];
+
+    return palabras.map(palabra =>
+      separarCaracteres(palabra).map(normalizarLetra)
+    );
   }
+
+  // MODO TODOS LOS CARACTERES:
+  // Conserva el comportamiento original.
+  const caracteres = separarCaracteres(texto.normalize("NFC"));
 
   return caracteres.map(normalizarCaracter);
 }
@@ -70,23 +97,32 @@ function prepararTexto(texto, modalidad) {
 function contarSecuencias(caracteres, longitud) {
   const frecuencias = new Map();
 
-  if (longitud === 1) {
-    for (const caracter of caracteres) {
-      frecuencias.set(
-        caracter,
-        (frecuencias.get(caracter) || 0) + 1
-      );
-    }
-  } else {
-    for (let i = 0; i <= caracteres.length - longitud; i++) {
-      const secuencia = caracteres
-        .slice(i, i + longitud)
-        .join("");
+  // Detecta si recibimos grupos de palabras o una secuencia plana.
+  const grupos = Array.isArray(caracteres[0])
+    ? caracteres
+    : [caracteres];
 
-      frecuencias.set(
-        secuencia,
-        (frecuencias.get(secuencia) || 0) + 1
-      );
+  for (const grupo of grupos) {
+
+    if (longitud === 1) {
+      for (const caracter of grupo) {
+        frecuencias.set(
+          caracter,
+          (frecuencias.get(caracter) || 0) + 1
+        );
+      }
+
+    } else {
+      for (let i = 0; i <= grupo.length - longitud; i++) {
+        const secuencia = grupo
+          .slice(i, i + longitud)
+          .join("");
+
+        frecuencias.set(
+          secuencia,
+          (frecuencias.get(secuencia) || 0) + 1
+        );
+      }
     }
   }
 
@@ -145,7 +181,9 @@ function generarTextoFrecuencias(resultados, longitud) {
 
 // Analiza palabras completas según su cantidad de letras.
 function analizarLongitudPalabras(texto) {
-  const palabras = texto.normalize("NFC").match(/\p{L}[\p{L}\p{M}]*/gu) || [];
+  const palabras = texto.normalize("NFC")
+    .match(/\p{L}[\p{L}\p{M}]*/gu) || [];
+
   const frecuencias = new Map();
 
   for (const palabra of palabras) {
@@ -186,7 +224,7 @@ function analizarLongitudPalabras(texto) {
   return salida;
 }
 
-// NUEVA FUNCIÓN: analiza la frecuencia de palabras completas.
+// Analiza la frecuencia de palabras completas.
 function analizarFrecuenciaPalabras(texto) {
   const palabras = texto.normalize("NFC")
     .match(/\p{L}[\p{L}\p{M}]*/gu) || [];
@@ -194,7 +232,13 @@ function analizarFrecuenciaPalabras(texto) {
   const frecuencias = new Map();
 
   for (const palabra of palabras) {
-    const palabraNormalizada = palabra.toLocaleLowerCase("es");
+
+    // Unifica mayúsculas, minúsculas y palabras con o sin tilde.
+    // Conserva la Ñ como letra diferente de la N.
+    const palabraNormalizada = separarCaracteres(palabra)
+      .map(normalizarLetra)
+      .join("")
+      .toLocaleLowerCase("es");
 
     frecuencias.set(
       palabraNormalizada,
@@ -314,6 +358,7 @@ function analizar() {
 
     for (const longitud of tiposSeleccionados) {
       const frecuencias = contarSecuencias(caracteres, longitud);
+
       const contenido = generarTextoFrecuencias(
         frecuencias,
         longitud
@@ -334,7 +379,7 @@ function analizar() {
     });
   }
 
-  // NUEVO: análisis de frecuencia de palabras.
+  // Análisis de frecuencia de palabras.
   if (incluirFrecuenciaPalabras) {
     bloques.push({
       titulo: "Frecuencia de palabras",
@@ -356,6 +401,7 @@ function analizar() {
     );
 
     textoParaCopiar = contenidoCompleto;
+
   } else {
     for (const bloque of bloques) {
       contenedorResultados.appendChild(
@@ -404,6 +450,7 @@ botonCopiar.addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText(textoParaCopiar);
     mensajeCopiado.textContent = "Resultados copiados correctamente.";
+
   } catch (error) {
     const auxiliar = document.createElement("textarea");
     auxiliar.value = textoParaCopiar;
