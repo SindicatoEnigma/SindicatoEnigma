@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratorio de análisis de metadatos de imágenes del Sindicato Enigma">
+  <title>Laboratorio de Imágenes | Sindicato Enigma</title>
+  <link rel="stylesheet" href="imagenes.css">
+  <script src="librerias/exif-reader.min.js" defer></script>
+  <script src="imagenes.js" defer></script>
+</head>
+
+<body>
+
+  <header class="encabezado">
+    <div class="sello">SE</div>
+    <div>
+      <p class="marca">SINDICATO ENIGMA</p>
+      <h1>Laboratorio de Imágenes</h1>
+      <p class="subtitulo">Análisis de información y metadatos digitales</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+
+    <section class="introduccion">
+      <h2>Expediente fotográfico</h2>
+      <p>
+        Selecciona una imagen para examinar sus propiedades,
+        información técnica y metadatos disponibles.
+      </p>
+      <p class="aviso">
+        El análisis se realiza localmente en tu dispositivo.
+        Las imágenes no se envían a ningún servidor.
+      </p>
+    </section>
+
+    <section class="panel-cargas">
+
+      <div class="carga">
+        <h2>Imagen principal</h2>
+
+        <label for="imagen1" class="boton-seleccion">
+          Seleccionar imagen
+        </label>
+
+        <input
+          type="file"
+          id="imagen1"
+          accept=".jpg,.jpeg,.png,.tif,.tiff,.webp,.gif,.heic,.heif,.avif,.jxl"
+        >
+
+        <p id="nombre1" class="nombre-archivo">
+          Ninguna imagen seleccionada
+        </p>
+
+        <div class="vista-previa">
+          <img id="vista1" alt="Vista previa de la imagen principal">
+          <p id="sinVista1">Vista previa no disponible</p>
+        </div>
+
+        <button id="analizar1" disabled>
+          Analizar imagen
+        </button>
+      </div>
+
+      <div class="carga">
+        <h2>Imagen de comparación</h2>
+
+        <label for="imagen2" class="boton-seleccion">
+          Seleccionar segunda imagen
+        </label>
+
+        <input
+          type="file"
+          id="imagen2"
+          accept=".jpg,.jpeg,.png,.tif,.tiff,.webp,.gif,.heic,.heif,.avif,.jxl"
+        >
+
+        <p id="nombre2" class="nombre-archivo">
+          Ninguna imagen seleccionada
+        </p>
+
+        <div class="vista-previa">
+          <img id="vista2" alt="Vista previa de la segunda imagen">
+          <p id="sinVista2">Vista previa no disponible</p>
+        </div>
+
+        <button id="analizar2" disabled>
+          Analizar segunda imagen
+        </button>
+      </div>
+
+    </section>
+
+    <p id="estado" class="estado" aria-live="polite"></p>
+
+    <section id="resultados1" class="resultados" hidden>
+      <h2>Informe de imagen principal</h2>
+      <div id="contenido1"></div>
+      <button id="copiar1" class="boton-secundario">
+        Copiar informe
+      </button>
+    </section>
+
+    <section id="resultados2" class="resultados" hidden>
+      <h2>Informe de segunda imagen</h2>
+      <div id="contenido2"></div>
+      <button id="copiar2" class="boton-secundario">
+        Copiar informe
+      </button>
+    </section>
+
+    <section id="comparacion" class="resultados" hidden>
+      <h2>Comparación de imágenes</h2>
+      <p>
+        Diferencias y coincidencias entre los metadatos
+        encontrados en ambos archivos.
+      </p>
+      <div id="contenidoComparacion"></div>
+      <button id="copiarComparacion" class="boton-secundario">
+        Copiar comparación
+      </button>
+    </section>
+
+    <section class="nota-final">
+      <h3>Nota de investigación</h3>
+      <p>
+        Los metadatos pueden estar ausentes, modificados o ser
+        incorrectos. Sus valores deben tratarse como indicios,
+        no como pruebas definitivas de autenticidad.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>SINDICATO ENIGMA · LABORATORIO DE INVESTIGACIÓN</p>
+  </footer>
+
+</body>
+</html>
