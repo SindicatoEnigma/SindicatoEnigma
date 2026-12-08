@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratorio de Esteganografía — Sindicato Enigma">
+  <title>Laboratorio de Esteganografía | Sindicato Enigma</title>
+  <link rel="stylesheet" href="esteganografia.css">
+</head>
+<body>
+  <header class="encabezado">
+    <div class="marca">SE</div>
+    <div>
+      <p class="sobrelinea">SINDICATO ENIGMA · LABORATORIO</p>
+      <h1>Esteganografía</h1>
+      <p class="subtitulo">Oculta, examina y recupera información dentro de imágenes.</p>
+    </div>
+  </header>
+
+  <main>
+    <nav class="pestanas" aria-label="Secciones del laboratorio">
+      <button class="pestana activa" data-panel="ocultar">Ocultar información</button>
+      <button class="pestana" data-panel="extraer">Examinar y extraer</button>
+      <button class="pestana" data-panel="ayuda">Cómo funciona</button>
+    </nav>
+
+    <section id="panel-ocultar" class="panel activo">
+      <div class="intro">
+        <h2>Crear una imagen portadora</h2>
+        <p>Selecciona una imagen que servirá de portadora y uno o varios archivos que quieras ocultar. El resultado siempre se guardará como PNG.</p>
+      </div>
+
+      <div class="tarjeta">
+        <h3>1. Imagen portadora</h3>
+        <label class="campo-archivo">
+          <span>Seleccionar imagen portadora</span>
+          <input id="portadora" type="file" accept="image/*">
+        </label>
+        <div id="info-portadora" class="info-archivo muted">Aún no has seleccionado una imagen.</div>
+        <div id="capacidad" class="capacidad"></div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>2. Información que se ocultará</h3>
+        <label class="campo-archivo">
+          <span>Agregar mensajes, imágenes o documentos</span>
+          <input id="secretos" type="file" multiple>
+        </label>
+        <div class="nota">Puedes seleccionar varios archivos. Los mensajes de texto también pueden agregarse directamente.</div>
+        <label class="campo">
+          <span>Mensaje de texto (opcional)</span>
+          <textarea id="mensaje" rows="3" placeholder="Escribe aquí el mensaje que deseas ocultar..."></textarea>
+        </label>
+        <div id="lista-secretos" class="lista-archivos muted">Todavía no hay contenido agregado.</div>
+      </div>
+
+      <div class="tarjeta">
+        <h3>3. Ajustes de seguridad y tamaño</h3>
+        <label class="checkline"><input id="cifrar" type="checkbox"> Cifrar el contenido con contraseña (AES-GCM)</label>
+        <div id="grupo-password" class="oculto">
+          <label class="campo"><span>Contraseña</span><input id="password" type="password" autocomplete="new-password" placeholder="Escribe una contraseña segura"></label>
+          <label class="campo"><span>Confirmar contraseña</span><input id="password2" type="password" autocomplete="new-password" placeholder="Repite la contraseña"></label>
+          <p class="nota">La contraseña no se guarda. Si la pierdes, no podremos recuperar el contenido cifrado.</p>
+        </div>
+        <div class="opciones-adaptacion">
+          <label class="campo"><span>Si una imagen secreta no cabe, permitir reducirla</span>
+            <select id="adaptar">
+              <option value="no">No modificarla</option>
+              <option value="png">Reducir dimensiones y conservar PNG</option>
+              <option value="jpg">Reducir dimensiones y convertir a JPEG</option>
+            </select>
+          </label>
+          <label class="campo"><span>Calidad JPEG (solo si eliges conversión)</span>
+            <select id="calidad">
+              <option value="0.9">Alta · 90%</option>
+              <option value="0.8" selected>Media-alta · 80%</option>
+              <option value="0.7">Media · 70%</option>
+              <option value="0.6">Reducida · 60%</option>
+            </select>
+          </label>
+        </div>
+        <p class="nota">La adaptación solo modifica una copia temporal. El archivo original que seleccionaste permanece intacto. JPEG puede reducir la calidad visual.</p>
+      </div>
+
+      <div class="acciones">
+        <button id="analizar" class="boton secundario">Calcular capacidad</button>
+        <button id="crear" class="boton principal" disabled>Ocultar y generar PNG</button>
+      </div>
+      <div id="estado-ocultar" class="estado" role="status" aria-live="polite"></div>
+      <div id="resultado-ocultar" class="resultado"></div>
+    </section>
+
+    <section id="panel-extraer" class="panel">
+      <div class="intro">
+        <h2>Examinar una imagen</h2>
+        <p>Selecciona una imagen para comprobar si contiene un paquete creado con este laboratorio. Si se encuentra información compatible, podrás revisarla antes de descargarla.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>1. Imagen que deseas examinar</h3>
+        <label class="campo-archivo">
+          <span>Seleccionar imagen sospechosa</span>
+          <input id="sospechosa" type="file" accept="image/*">
+        </label>
+        <div id="info-sospechosa" class="info-archivo muted">Aún no has seleccionado una imagen.</div>
+        <button id="examinar" class="boton principal" disabled>Examinar imagen</button>
+      </div>
+      <div id="estado-extraer" class="estado" role="status" aria-live="polite"></div>
+      <div id="resultado-extraer" class="resultado"></div>
+    </section>
+
+    <section id="panel-ayuda" class="panel">
+      <div class="intro">
+        <h2>Principios y límites</h2>
+        <p>Esta herramienta utiliza una técnica concreta: LSB (Least Significant Bit), aplicada a los canales RGB de una imagen.</p>
+      </div>
+      <div class="tarjeta">
+        <h3>¿Qué hace?</h3>
+        <ul>
+          <li>Guarda los datos dentro de los bits menos significativos de los píxeles.</li>
+          <li>Genera el archivo portador final en formato PNG para evitar la pérdida de datos por compresión JPEG.</li>
+          <li>Puede empaquetar texto y archivos; admite cifrado opcional AES-GCM.</li>
+          <li>Comprueba la firma y la integridad del paquete antes de mostrar el contenido recuperado.</li>
+        </ul>
+      </div>
+      <div class="tarjeta advertencia">
+        <h3>Limitaciones importantes</h3>
+        <ul>
+          <li>No existe un detector universal. Esta versión identifica paquetes creados con el formato de este laboratorio; no garantiza detectar esteganografía de otros programas.</li>
+          <li>Una imagen sin paquete reconocido no demuestra que nunca haya contenido oculto.</li>
+          <li>La compresión, edición o redimensionamiento posterior de la imagen portadora puede destruir los datos ocultos.</li>
+          <li>La capacidad depende de las dimensiones de la portadora y del tamaño final del paquete, no solo del peso original de los archivos.</li>
+          <li>Los archivos recuperados se muestran como datos y no se ejecutan.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3>Privacidad</h3>
+        <p>El procesamiento se realiza en tu navegador. Las imágenes y archivos seleccionados no se envían a un servidor mediante este programa.</p>
+      </div>
+    </section>
+  </main>
+  <footer> SINDICATO ENIGMA · Precisión · Observación · Ingenio · Análisis </footer>
+  <script src="esteganografia.js"></script>
+</body>
+</html>

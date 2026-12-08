@@ -1,0 +1,43 @@
+*{box-sizing:border-box}
+:root{--fondo:#171717;--panel:#242424;--panel2:#2d2d2d;--texto:#eee9df;--suave:#b9b3a8;--rojo:#a92d32;--rojo2:#7e2025;--dorado:#c6a45a;--borde:#45413b;--verde:#83bd91;--amarillo:#e0bd6b}
+body{margin:0;background:var(--fondo);color:var(--texto);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+.encabezado{display:flex;align-items:center;gap:16px;padding:25px max(18px,calc((100% - 960px)/2));background:#101010;border-bottom:2px solid var(--dorado)}
+.marca{width:58px;height:58px;display:grid;place-items:center;border:2px solid var(--dorado);border-radius:50%;color:var(--dorado);font-weight:800;font-size:22px;flex:none}
+.sobrelinea{margin:0;color:var(--dorado);font-size:11px;letter-spacing:2px;font-weight:700}
+h1{margin:2px 0;font-size:clamp(25px,5vw,36px);line-height:1.2}
+.subtitulo{margin:4px 0 0;color:var(--suave);font-size:14px}
+main{max-width:960px;margin:0 auto;padding:20px 16px 48px}
+.pestanas{display:flex;gap:7px;overflow-x:auto;padding-bottom:12px;border-bottom:1px solid var(--borde)}
+.pestana{white-space:nowrap;background:transparent;border:1px solid var(--borde);color:var(--suave);padding:10px 14px;border-radius:8px;cursor:pointer}
+.pestana.activa{background:var(--rojo);border-color:var(--rojo);color:white}
+.panel{display:none}.panel.activo{display:block}
+.intro{padding:17px 2px}.intro h2{margin:0 0 5px;font-size:23px}.intro p{margin:0;color:var(--suave)}
+.tarjeta{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:18px;margin:13px 0}
+h3{font-size:17px;margin:0 0 12px;color:var(--dorado)}
+.campo-archivo{display:block;border:1px dashed #80735c;border-radius:9px;padding:15px;text-align:center;background:#1c1c1c;cursor:pointer;color:var(--texto)}
+.campo-archivo span{display:block;font-weight:650}.campo-archivo input{display:block;width:100%;margin-top:10px;color:var(--suave)}
+.info-archivo,.lista-archivos{margin-top:11px;padding:10px;background:var(--panel2);border-radius:7px;overflow-wrap:anywhere}
+.muted,.nota{color:var(--suave);font-size:13px}.nota{margin:8px 0}
+.campo{display:block;margin-top:13px}.campo span{display:block;font-size:14px;color:var(--suave);margin-bottom:5px}
+input[type=text],input[type=password],textarea,select{width:100%;background:#171717;color:var(--texto);border:1px solid #625b50;border-radius:7px;padding:11px;font:inherit}
+textarea{resize:vertical}
+.checkline{display:flex;gap:10px;align-items:center}.checkline input{width:18px;height:18px;accent-color:var(--rojo)}
+.opciones-adaptacion{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.oculto{display:none!important}
+.capacidad{margin-top:10px;color:var(--verde);font-size:14px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}
+.boton{border:0;border-radius:8px;padding:12px 17px;font-weight:700;cursor:pointer}
+.boton:disabled{opacity:.45;cursor:not-allowed}
+.principal{background:var(--rojo);color:white}.principal:hover{background:var(--rojo2)}
+.secundario{background:#45413b;color:var(--texto)}
+.estado{margin:12px 0;font-size:14px;overflow-wrap:anywhere}.estado.error{color:#ff9292}.estado.ok{color:var(--verde)}
+.resultado{margin-top:15px}
+.elemento{background:var(--panel);border:1px solid var(--borde);border-radius:10px;padding:14px;margin:10px 0}
+.elemento h4{margin:0 0 8px;color:var(--dorado);overflow-wrap:anywhere}
+.elemento img{display:block;max-width:100%;max-height:320px;object-fit:contain;background:#111;border-radius:6px;margin:10px 0}
+.elemento pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:280px;overflow:auto;background:#171717;padding:12px;border-radius:7px}
+.descarga{display:inline-block;color:#fff;background:#45413b;padding:8px 12px;border-radius:6px;text-decoration:none;margin:7px 8px 0 0}
+.advertencia{border-left:4px solid var(--amarillo)}
+footer{text-align:center;color:#8f887d;border-top:1px solid var(--borde);padding:20px 10px;font-size:12px;letter-spacing:.5px}
+ul{padding-left:22px}li{margin:7px 0}
+@media(max-width:620px){.encabezado{padding:18px 15px}.opciones-adaptacion{grid-template-columns:1fr}.tarjeta{padding:14px}.pestana{padding:9px 11px;font-size:13px}}
