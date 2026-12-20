@@ -20,6 +20,10 @@ const elementos = {
     btnRegistro: $("btnRegistro"),
     btnEscanear: $("btnEscanear"),
 
+   formularioRegistro: $("formularioRegistro"),
+btnCerrarRegistro: $("btnCerrarRegistro"),
+formLibro: $("formLibro"),
+
     totalLibros: $("totalLibros"),
     totalAutores: $("totalAutores"),
     totalCategorias: $("totalCategorias"),
