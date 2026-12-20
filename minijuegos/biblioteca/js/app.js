@@ -179,7 +179,7 @@ function mostrarLibros() {
 
     }
 
-    libros.forEach(libro => {
+    /*libros.forEach(libro => {
 
         const tarjeta = document.createElement("article");
 
@@ -193,12 +193,41 @@ function mostrarLibros() {
 
         contenedor.appendChild(tarjeta);
 
-    });
+    }); */
+
+   libros.forEach(libro => {
+
+    contenedor.appendChild(crearTarjeta(libro));
+
+});
 
 }
 
 
 /* 7. BUSCADOR */
+
+/* CREAR TARJETA DE LIBRO */
+
+function crearTarjeta(libro) {
+
+    const tarjeta = document.createElement("article");
+    tarjeta.className = "tarjeta";
+
+    const titulo = document.createElement("h3");
+    titulo.textContent = libro.titulo;
+
+    const autor = document.createElement("p");
+    autor.textContent = libro.autor;
+
+    const materia = document.createElement("span");
+    materia.textContent = libro.materia || "Sin categoría";
+
+    tarjeta.append(titulo, autor, materia);
+
+    return tarjeta;
+
+}
+
 
 function buscarLibros() {
 
@@ -246,7 +275,7 @@ function mostrarResultados(resultados) {
 
     }
 
-    resultados.forEach(libro => {
+    /*resultados.forEach(libro => {
 
         const tarjeta = document.createElement("article");
 
@@ -260,7 +289,12 @@ function mostrarResultados(resultados) {
 
         contenedor.appendChild(tarjeta);
 
-    });
+    });   */
+   resultados.forEach(libro => {
+
+    contenedor.appendChild(crearTarjeta(libro));
+
+});
 
 }
 
