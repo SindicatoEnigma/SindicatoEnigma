@@ -94,6 +94,16 @@ function configurarEventos() {
         mostrarLibros
     );
 
+   elementos.btnCerrarRegistro.addEventListener(
+    "click",
+    cerrarFormulario
+);
+
+elementos.formLibro.addEventListener(
+    "submit",
+    guardarLibro
+);
+
 }
 
 
@@ -257,13 +267,102 @@ function mostrarResultados(resultados) {
 
 /* 9. REGISTRO PROVISIONAL */
 
+
+/* ABRIR FORMULARIO */
+
 function registrarLibro() {
 
-    alert(
-        "El módulo de registro se desarrollará próximamente."
-    );
+    elementos.formularioRegistro.classList.remove("oculto");
+
+    elementos.formLibro.reset();
+
+    elementos.titulo.focus();
 
 }
+
+
+/* CERRAR FORMULARIO */
+
+function cerrarFormulario() {
+
+    elementos.formularioRegistro.classList.add("oculto");
+
+    elementos.formLibro.reset();
+
+}
+
+
+/* GUARDAR LIBRO */
+
+function guardarLibro(evento) {
+
+    evento.preventDefault();
+
+    const libro = {
+
+        id: "TEMP-" + Date.now(),
+
+        titulo: $("titulo").value.trim(),
+
+        autor: $("autor").value.trim(),
+
+        editorial: $("editorial").value.trim(),
+
+        anio: $("anio").value.trim(),
+
+        isbn: $("isbn").value.trim(),
+
+        materia: $("materia").value.trim(),
+
+        genero: $("genero").value.trim(),
+
+        idioma: $("idioma").value.trim(),
+
+        clasificacion: $("clasificacion").value.trim(),
+
+        palabrasClave: $("palabrasClave").value.trim(),
+
+        ubicacion: $("ubicacion").value.trim(),
+
+        observaciones: $("observaciones").value.trim(),
+
+        fechaRegistro: new Date().toISOString()
+
+    };
+
+
+    // Comprobar campos obligatorios
+
+    if (!libro.titulo || !libro.autor) {
+
+        alert("El título y el autor son obligatorios.");
+
+        return;
+
+    }
+
+
+    // Agregar libro a la colección temporal
+
+    biblioteca.libros.push(libro);
+
+
+    // Actualizar interfaz
+
+    actualizarEstadisticas();
+
+    mostrarLibros();
+
+
+    // Cerrar y limpiar formulario
+
+    cerrarFormulario();
+
+
+    alert("¡Libro registrado correctamente!");
+
+}
+
 
 
 /* 10. ESCÁNER PROVISIONAL */
