@@ -1,1 +1,239 @@
 
+
+/* =================================
+   BIBLIOTECA PERSONAL
+   SINDICATO ENIGMA
+================================= */
+
+/* 1. CONFIGURACIÓN GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #181818;
+    color: #e8e1d5;
+    font-family: Georgia, serif;
+    min-height: 100vh;
+}
+
+/* 2. ENCABEZADO */
+
+.encabezado {
+    background: #101010;
+    border-bottom: 3px solid #8e2525;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.identidad h1 {
+    font-size: 26px;
+    letter-spacing: 1px;
+}
+
+.identidad p {
+    color: #a82d2d;
+    font-size: 13px;
+    margin-top: 5px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.estado {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* 3. CONTENEDOR PRINCIPAL */
+
+.contenedor {
+    width: 90%;
+    max-width: 1150px;
+    margin: 35px auto;
+}
+
+/* 4. BIENVENIDA */
+
+.bienvenida {
+    margin-bottom: 30px;
+    border-left: 4px solid #9c2929;
+    padding-left: 18px;
+}
+
+.bienvenida h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+}
+
+.bienvenida p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* 5. HERRAMIENTAS */
+
+.herramientas {
+    background: #222;
+    padding: 20px;
+    border: 1px solid #393939;
+    border-radius: 6px;
+    margin-bottom: 25px;
+}
+
+.busqueda {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.busqueda input {
+    flex: 1;
+    min-width: 0;
+    background: #151515;
+    border: 1px solid #555;
+    padding: 12px;
+    color: #eee;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+button {
+    background: #842525;
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #a93636;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* 6. ESTADÍSTICAS */
+
+.estadisticas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.tarjeta {
+    background: #242424;
+    border: 1px solid #393939;
+    padding: 20px;
+    border-radius: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.tarjeta span {
+    color: #aaa;
+    font-size: 13px;
+}
+
+.tarjeta strong {
+    font-size: 28px;
+    color: #c49b61;
+}
+
+/* 7. COLECCIÓN */
+
+.tituloSeccion {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.tituloSeccion h2 {
+    font-size: 22px;
+}
+
+.tituloSeccion select {
+    background: #242424;
+    color: #ddd;
+    border: 1px solid #555;
+    padding: 9px;
+    border-radius: 4px;
+}
+
+.listaLibros {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(180px, 1fr)
+    );
+    gap: 18px;
+}
+
+.mensajeVacio {
+    color: #888;
+    padding: 25px;
+    background: #222;
+    border: 1px dashed #555;
+    border-radius: 5px;
+    grid-column: 1 / -1;
+}
+
+/* 8. PIE DE PÁGINA */
+
+.pie {
+    border-top: 1px solid #393939;
+    padding: 22px;
+    text-align: center;
+    color: #777;
+    font-size: 12px;
+    margin-top: 50px;
+}
+
+/* 9. ADAPTACIÓN A TELÉFONOS */
+
+@media (max-width: 600px) {
+
+    .encabezado {
+        padding: 18px 5%;
+    }
+
+    .identidad h1 {
+        font-size: 20px;
+    }
+
+    .contenedor {
+        width: 92%;
+        margin-top: 25px;
+    }
+
+    .estadisticas {
+        grid-template-columns: 1fr;
+    }
+
+    .busqueda {
+        flex-direction: column;
+    }
+
+    .acciones button {
+        flex: 1;
+    }
+
+    .tituloSeccion {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
