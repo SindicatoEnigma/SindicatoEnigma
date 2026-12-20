@@ -1,1 +1,279 @@
 
+"use strict";
+
+/* =====================================
+   BIBLIOTECA PERSONAL
+   SINDICATO ENIGMA
+===================================== */
+
+
+/* 1. REFERENCIAS A ELEMENTOS HTML */
+
+const $ = (id) => document.getElementById(id);
+
+const elementos = {
+    estadoConexion: $("estadoConexion"),
+
+    busqueda: $("busqueda"),
+    btnBuscar: $("btnBuscar"),
+
+    btnRegistro: $("btnRegistro"),
+    btnEscanear: $("btnEscanear"),
+
+    totalLibros: $("totalLibros"),
+    totalAutores: $("totalAutores"),
+    totalCategorias: $("totalCategorias"),
+
+    ordenLibros: $("ordenLibros"),
+    listaLibros: $("listaLibros")
+};
+
+
+/* 2. ESTADO DE LA APLICACIÓN */
+
+const biblioteca = {
+    libros: [],
+    busquedaActual: ""
+};
+
+
+/* 3. INICIALIZACIÓN */
+
+function iniciarBiblioteca() {
+
+    console.log("Biblioteca Personal iniciada.");
+
+    elementos.estadoConexion.textContent =
+        "Modo de prueba";
+
+    actualizarEstadisticas();
+
+    mostrarLibros();
+
+    configurarEventos();
+
+}
+
+
+/* 4. CONFIGURACIÓN DE EVENTOS */
+
+function configurarEventos() {
+
+    elementos.btnBuscar.addEventListener(
+        "click",
+        buscarLibros
+    );
+
+    elementos.busqueda.addEventListener(
+        "keydown",
+        (evento) => {
+
+            if (evento.key === "Enter") {
+                buscarLibros();
+            }
+
+        }
+    );
+
+    elementos.btnRegistro.addEventListener(
+        "click",
+        registrarLibro
+    );
+
+    elementos.btnEscanear.addEventListener(
+        "click",
+        escanearLibro
+    );
+
+    elementos.ordenLibros.addEventListener(
+        "change",
+        mostrarLibros
+    );
+
+}
+
+
+/* 5. ACTUALIZAR ESTADÍSTICAS */
+
+function actualizarEstadisticas() {
+
+    const libros = biblioteca.libros;
+
+    elementos.totalLibros.textContent =
+        libros.length;
+
+    const autores = new Set(
+        libros.map(libro => libro.autor)
+    );
+
+    elementos.totalAutores.textContent =
+        autores.size;
+
+    const categorias = new Set(
+        libros.map(libro => libro.materia)
+    );
+
+    elementos.totalCategorias.textContent =
+        categorias.size;
+
+}
+
+
+/* 6. MOSTRAR LIBROS */
+
+function mostrarLibros() {
+
+    const contenedor = elementos.listaLibros;
+
+    contenedor.innerHTML = "";
+
+    const orden = elementos.ordenLibros.value;
+
+    const libros = [...biblioteca.libros];
+
+    if (orden === "titulo") {
+
+        libros.sort((a, b) =>
+            a.titulo.localeCompare(b.titulo)
+        );
+
+    }
+
+    if (orden === "autor") {
+
+        libros.sort((a, b) =>
+            a.autor.localeCompare(b.autor)
+        );
+
+    }
+
+    if (orden === "reciente") {
+
+        libros.reverse();
+
+    }
+
+    if (libros.length === 0) {
+
+        contenedor.innerHTML = `
+            <p class="mensajeVacio">
+                Todavía no hay libros registrados.
+            </p>
+        `;
+
+        return;
+
+    }
+
+    libros.forEach(libro => {
+
+        const tarjeta = document.createElement("article");
+
+        tarjeta.className = "tarjeta";
+
+        tarjeta.innerHTML = `
+            <h3>${libro.titulo}</h3>
+            <p>${libro.autor}</p>
+            <span>${libro.materia}</span>
+        `;
+
+        contenedor.appendChild(tarjeta);
+
+    });
+
+}
+
+
+/* 7. BUSCADOR */
+
+function buscarLibros() {
+
+    const termino = elementos.busqueda.value
+        .trim()
+        .toLowerCase();
+
+    biblioteca.busquedaActual = termino;
+
+    const resultados = biblioteca.libros.filter(libro => {
+
+        const texto = [
+            libro.titulo,
+            libro.autor,
+            libro.materia,
+            libro.palabrasClave
+        ].join(" ").toLowerCase();
+
+        return texto.includes(termino);
+
+    });
+
+    mostrarResultados(resultados);
+
+}
+
+
+/* 8. MOSTRAR RESULTADOS */
+
+function mostrarResultados(resultados) {
+
+    const contenedor = elementos.listaLibros;
+
+    contenedor.innerHTML = "";
+
+    if (resultados.length === 0) {
+
+        contenedor.innerHTML = `
+            <p class="mensajeVacio">
+                No se encontraron libros.
+            </p>
+        `;
+
+        return;
+
+    }
+
+    resultados.forEach(libro => {
+
+        const tarjeta = document.createElement("article");
+
+        tarjeta.className = "tarjeta";
+
+        tarjeta.innerHTML = `
+            <h3>${libro.titulo}</h3>
+            <p>${libro.autor}</p>
+            <span>${libro.materia}</span>
+        `;
+
+        contenedor.appendChild(tarjeta);
+
+    });
+
+}
+
+
+/* 9. REGISTRO PROVISIONAL */
+
+function registrarLibro() {
+
+    alert(
+        "El módulo de registro se desarrollará próximamente."
+    );
+
+}
+
+
+/* 10. ESCÁNER PROVISIONAL */
+
+function escanearLibro() {
+
+    alert(
+        "El módulo de reconocimiento fotográfico se desarrollará próximamente."
+    );
+
+}
+
+
+/* 11. INICIAR PROGRAMA */
+
+iniciarBiblioteca();
+
