@@ -1,1 +1,112 @@
 
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Biblioteca Personal | Sindicato Enigma</title>
+
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+
+<body>
+
+    <header class="encabezado">
+        <div class="identidad">
+            <h1>Biblioteca Personal</h1>
+            <p>Sindicato Enigma</p>
+        </div>
+
+        <div class="estado">
+            <span id="estadoConexion">Sin conectar</span>
+        </div>
+    </header>
+
+    <main class="contenedor">
+
+        <section class="bienvenida">
+            <h2>Mi colección bibliográfica</h2>
+            <p>
+                Organiza, clasifica y consulta tus libros
+                desde un solo lugar.
+            </p>
+        </section>
+
+        <section class="herramientas">
+
+            <div class="busqueda">
+                <input
+                    type="search"
+                    id="busqueda"
+                    placeholder="Buscar por título, autor o palabra clave..."
+                >
+
+                <button id="btnBuscar">Buscar</button>
+            </div>
+
+            <div class="acciones">
+                <button id="btnRegistro">
+                    + Registrar libro
+                </button>
+
+                <button id="btnEscanear">
+                    Escanear libro
+                </button>
+            </div>
+
+        </section>
+
+        <section class="estadisticas">
+
+            <div class="tarjeta">
+                <span>Total de libros</span>
+                <strong id="totalLibros">0</strong>
+            </div>
+
+            <div class="tarjeta">
+                <span>Autores</span>
+                <strong id="totalAutores">0</strong>
+            </div>
+
+            <div class="tarjeta">
+                <span>Categorías</span>
+                <strong id="totalCategorias">0</strong>
+            </div>
+
+        </section>
+
+        <section class="coleccion">
+
+            <div class="tituloSeccion">
+                <h2>Mi biblioteca</h2>
+
+                <select id="ordenLibros">
+                    <option value="titulo">Ordenar por título</option>
+                    <option value="autor">Ordenar por autor</option>
+                    <option value="reciente">Más recientes</option>
+                </select>
+            </div>
+
+            <div id="listaLibros" class="listaLibros">
+
+                <p class="mensajeVacio">
+                    Todavía no hay libros registrados.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="pie">
+        <p>Sindicato Enigma · Biblioteca Personal</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>
+
