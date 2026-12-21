@@ -31,6 +31,55 @@
 
     <main class="contenedor">
 
+        
+<!-- ACCESO A LA BIBLIOTECA -->
+<section id="panelAcceso" class="panelAcceso">
+
+    <h2>Acceso privado</h2>
+
+    <p>Inicia sesión para entrar a tu biblioteca.</p>
+
+    <form id="formInicioSesion">
+
+        <div class="campo">
+            <label for="correoAcceso">Correo electrónico</label>
+            <input
+                type="email"
+                id="correoAcceso"
+                required
+                autocomplete="username"
+            >
+        </div>
+
+        <div class="campo">
+            <label for="contrasenaAcceso">Contraseña</label>
+            <input
+                type="password"
+                id="contrasenaAcceso"
+                required
+                autocomplete="current-password"
+            >
+        </div>
+
+        <button type="submit">Iniciar sesión</button>
+
+    </form>
+
+    <p id="mensajeAcceso" role="status"></p>
+
+</section>
+
+<!-- CONTENIDO PRIVADO -->
+<div id="contenidoBiblioteca" class="oculto">
+
+    <button id="btnCerrarSesion" type="button">
+        Cerrar sesión
+    </button>
+
+    <!-- AQUÍ CONSERVA TODO EL CONTENIDO
+         QUE YA TENÍAS EN TU BIBLIOTECA -->
+
+    
         <section class="bienvenida">
             <h2>Mi colección bibliográfica</h2>
             <p>
@@ -162,9 +211,7 @@
     </form>
 
 </section>
-
-
-        <section class="coleccion">
+<section class="coleccion">
 
             <div class="tituloSeccion">
                 <h2>Mi biblioteca</h2>
@@ -184,7 +231,9 @@
 
             </div>
 
-        </section>
+</section>
+    
+</div>
 
     </main>
 
