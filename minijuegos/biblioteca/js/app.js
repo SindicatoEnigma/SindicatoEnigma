@@ -12,6 +12,15 @@
 const $ = (id) => document.getElementById(id);
 
 const elementos = {
+
+   panelAcceso: $("panelAcceso"),
+formInicioSesion: $("formInicioSesion"),
+correoAcceso: $("correoAcceso"),
+contrasenaAcceso: $("contrasenaAcceso"),
+mensajeAcceso: $("mensajeAcceso"),
+contenidoBiblioteca: $("contenidoBiblioteca"),
+btnCerrarSesion: $("btnCerrarSesion"),
+   
     estadoConexion: $("estadoConexion"),
 
     busqueda: $("busqueda"),
@@ -48,13 +57,13 @@ function iniciarBiblioteca() {
     console.log("Biblioteca Personal iniciada.");
 
     elementos.estadoConexion.textContent =
-        "Modo de prueba";
+        "Esperando inicio de sesión";
 
     actualizarEstadisticas();
 
-    mostrarLibros();
-
     configurarEventos();
+
+    verificarSesion();
 
 }
 
@@ -104,6 +113,16 @@ elementos.formLibro.addEventListener(
     guardarLibro
 );
 
+   elementos.formInicioSesion.addEventListener(
+    "submit",
+    iniciarSesion
+);
+
+elementos.btnCerrarSesion.addEventListener(
+    "click",
+    cerrarSesion
+);
+   
 }
 
 
@@ -406,6 +425,136 @@ function escanearLibro() {
     alert(
         "El módulo de reconocimiento fotográfico se desarrollará próximamente."
     );
+
+}
+
+
+
+/* =====================================
+   AUTENTICACIÓN DE USUARIOS
+===================================== */
+
+/* COMPROBAR SI YA EXISTE UNA SESIÓN */
+
+async function verificarSesion() {
+
+    const { data, error } =
+        await window.supabaseClient.auth.getSession();
+
+    if (error) {
+        elementos.mensajeAcceso.textContent =
+            "Error: " + error.message;
+        return;
+    }
+
+    if (data.session) {
+        mostrarBiblioteca();
+    } else {
+        mostrarAcceso();
+    }
+
+}
+
+
+/* MOSTRAR FORMULARIO DE ACCESO */
+
+function mostrarAcceso() {
+
+    elementos.panelAcceso.classList.remove("oculto");
+
+    elementos.contenidoBiblioteca.classList.add("oculto");
+
+    elementos.estadoConexion.textContent =
+        "Sesión no iniciada";
+
+    elementos.mensajeAcceso.textContent =
+        "Introduce tus credenciales.";
+
+}
+
+
+/* INICIAR SESIÓN */
+
+async function iniciarSesion(evento) {
+
+    evento.preventDefault();
+
+    const correo = elementos.correoAcceso.value.trim();
+
+    const contrasena =
+        elementos.contrasenaAcceso.value;
+
+    elementos.mensajeAcceso.textContent =
+        "Verificando credenciales...";
+
+    const { data, error } =
+        await window.supabaseClient.auth.signInWithPassword({
+            email: correo,
+            password: contrasena
+        });
+
+    if (error) {
+
+        elementos.mensajeAcceso.textContent =
+            "No se pudo iniciar sesión: " + error.message;
+
+        return;
+
+    }
+
+    elementos.formInicioSesion.reset();
+
+    mostrarBiblioteca();
+
+}
+
+
+/* MOSTRAR BIBLIOTECA AUTENTICADA */
+
+async function mostrarBiblioteca() {
+
+    elementos.panelAcceso.classList.add("oculto");
+
+    elementos.contenidoBiblioteca.classList.remove("oculto");
+
+    elementos.estadoConexion.textContent =
+        "Verificando permisos...";
+
+    await window.comprobarConexion();
+
+    actualizarEstadisticas();
+
+    mostrarLibros();
+
+}
+
+
+/* CERRAR SESIÓN */
+
+async function cerrarSesion() {
+
+    const { error } =
+        await window.supabaseClient.auth.signOut();
+
+    if (error) {
+
+        alert("No se pudo cerrar sesión: " + error.message);
+
+        return;
+
+    }
+
+    biblioteca.libros = [];
+
+    actualizarEstadisticas();
+
+    mostrarAcceso();
+
+    elementos.formInicioSesion.reset();
+
+    elementos.busqueda.value = "";
+
+    mostrarLibros();
 
 }
 
