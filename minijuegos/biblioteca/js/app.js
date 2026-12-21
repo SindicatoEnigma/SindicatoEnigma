@@ -347,74 +347,75 @@ function cerrarFormulario() {
 
 /* GUARDAR LIBRO */
 
-function guardarLibro(evento) {
 
+async function guardarLibro(evento) {
     evento.preventDefault();
 
-    const libro = {
+    // Obtener y preparar los datos del formulario
+    const titulo = elementos.titulo.value.trim();
+    const autor = elementos.autor.value.trim();
 
-        id: "TEMP-" + Date.now(),
+    const anioTexto = elementos.anio.value.trim();
+    const anio = anioTexto === "" ? null : Number(anioTexto);
 
-        titulo: $("titulo").value.trim(),
-
-        autor: $("autor").value.trim(),
-
-        editorial: $("editorial").value.trim(),
-
-        anio: $("anio").value.trim(),
-
-        isbn: $("isbn").value.trim(),
-
-        materia: $("materia").value.trim(),
-
-        genero: $("genero").value.trim(),
-
-        idioma: $("idioma").value.trim(),
-
-        clasificacion: $("clasificacion").value.trim(),
-
-        palabrasClave: $("palabrasClave").value.trim(),
-
-        ubicacion: $("ubicacion").value.trim(),
-
-        observaciones: $("observaciones").value.trim(),
-
-        fechaRegistro: new Date().toISOString()
-
-    };
-
-
-    // Comprobar campos obligatorios
-
-    if (!libro.titulo || !libro.autor) {
-
+    // Validar los campos obligatorios
+    if (!titulo || !autor) {
         alert("El título y el autor son obligatorios.");
-
         return;
-
     }
 
+    if (anio !== null && (
+        !Number.isInteger(anio) || anio < 1 || anio > 2100
+    )) {
+        alert("Introduce un año de publicación válido.");
+        return;
+    }
 
-    // Agregar libro a la colección temporal
+    // Convertir palabras clave en un arreglo
+    const palabras = elementos.palabrasClave.value
+        .split(",")
+        .map(palabra => palabra.trim())
+        .filter(palabra => palabra !== "");
 
-    biblioteca.libros.push(libro);
+    // Preparar los datos para Supabase
+    const datosLibro = {
+        p_title: titulo,
+        p_author: autor,
+        p_publisher: elementos.editorial.value.trim(),
+        p_publication_year: anio,
+        p_isbn: elementos.isbn.value.trim(),
+        p_category: elementos.materia.value.trim(),
+        p_genre: elementos.genero.value.trim(),
+        p_language: elementos.idioma.value.trim() || "Español",
+        p_dewey: elementos.clasificacion.value.trim(),
+        p_keywords: palabras,
+        p_location: elementos.ubicacion.value.trim(),
+        p_observations: elementos.observaciones.value.trim()
+    };
 
+    try {
+        // Enviar el libro a Supabase
+        const { data, error } = await window.supabaseClient
+            .rpc("register_book", datosLibro);
 
-    // Actualizar interfaz
+        if (error) {
+            throw error;
+        }
 
-    actualizarEstadisticas();
+        console.log("Libro registrado. ID:", data);
 
-    mostrarLibros();
+        alert("¡Libro registrado correctamente!");
 
+        cerrarFormulario();
 
-    // Cerrar y limpiar formulario
-
-    cerrarFormulario();
-
-
-    alert("¡Libro registrado correctamente!");
-
+    } catch (error) {
+        console.error("Error al registrar el libro:", error);
+        alert("No se pudo registrar el libro: " + error.message);
+    }
 }
+
+
+        
 
 
 
