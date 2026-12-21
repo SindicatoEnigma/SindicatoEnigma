@@ -343,3 +343,42 @@ button:hover {
 .diagnostico.error {
     color: #e47777;
 }
+
+
+/* ACCESO PRIVADO */
+
+.panelAcceso {
+    max-width: 450px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #222;
+    border: 1px solid #494949;
+    border-top: 3px solid #922c2c;
+    border-radius: 6px;
+}
+
+.panelAcceso h2 {
+    color: #eee;
+    margin-bottom: 10px;
+}
+
+.panelAcceso p {
+    color: #c9bda9;
+    margin-bottom: 20px;
+}
+
+.panelAcceso form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+#mensajeAcceso {
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+#btnCerrarSesion {
+    margin-bottom: 20px;
+    background: #444;
+}
