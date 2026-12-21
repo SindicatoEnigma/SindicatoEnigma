@@ -326,3 +326,20 @@ button:hover {
         flex: 1;
     }
 }
+
+
+/* DIAGNÓSTICO DE CONEXIÓN */
+
+.diagnostico {
+    font-size: 13px;
+    color: #c9bda9;
+    margin-top: 8px;
+}
+
+.diagnostico.exito {
+    color: #65c987;
+}
+
+.diagnostico.error {
+    color: #e47777;
+}
