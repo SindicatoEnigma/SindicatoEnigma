@@ -33,6 +33,21 @@ btnCerrarSesion: $("btnCerrarSesion"),
 btnCerrarRegistro: $("btnCerrarRegistro"),
 formLibro: $("formLibro"),
 
+   
+    titulo: $("titulo"),
+    autor: $("autor"),
+    editorial: $("editorial"),
+    anio: $("anio"),
+    isbn: $("isbn"),
+    materia: $("materia"),
+    genero: $("genero"),
+    idioma: $("idioma"),
+    clasificacion: $("clasificacion"),
+    palabrasClave: $("palabrasClave"),
+    ubicacion: $("ubicacion"),
+    observaciones: $("observaciones"),
+
+
     totalLibros: $("totalLibros"),
     totalAutores: $("totalAutores"),
     totalCategorias: $("totalCategorias"),
