@@ -63,4 +63,4 @@ async function comprobarConexion() {
 
 /* INICIAR COMPROBACIÓN */
 
-comprobarConexion();
+window.comprobarConexion = comprobarConexion;
