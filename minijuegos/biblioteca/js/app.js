@@ -167,6 +167,89 @@ function actualizarEstadisticas() {
 }
 
 
+
+async function cargarLibros() {
+
+    try {
+
+        const { data, error } = await window.supabaseClient
+            .from("books")
+            .select(`
+                id,
+                title,
+                publisher,
+                publication_year,
+                isbn,
+                language,
+                genre,
+                dewey_classification,
+                keywords,
+                observations,
+                created_at,
+                book_authors (
+                    authors (name)
+                ),
+                book_categories (
+                    categories (name)
+                ),
+                copies (location)
+            `)
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            throw error;
+        }
+
+        biblioteca.libros = data.map(libro => ({
+
+            id: libro.id,
+            titulo: libro.title,
+            autor: (libro.book_authors || [])
+                .map(relacion => relacion.authors?.name)
+                .filter(Boolean)
+                .join(", "),
+
+            editorial: libro.publisher || "",
+            anio: libro.publication_year,
+            isbn: libro.isbn || "",
+            materia: (libro.book_categories || [])
+                .map(relacion => relacion.categories?.name)
+                .filter(Boolean)
+                .join(", "),
+
+            genero: libro.genre || "",
+            idioma: libro.language || "",
+            clasificacion: libro.dewey_classification || "",
+
+            palabrasClave: (libro.keywords || []).join(", "),
+
+            ubicacion: (libro.copies || [])
+                .map(copia => copia.location)
+                .filter(Boolean)
+                .join(", "),
+
+            observaciones: libro.observations || "",
+            fechaRegistro: libro.created_at
+
+        }));
+
+        actualizarEstadisticas();
+        mostrarLibros();
+
+        console.log("Colección recuperada:", biblioteca.libros);
+
+    } catch (error) {
+
+        console.error("Error al cargar los libros:", error);
+
+        alert("No se pudo recuperar la colección: " + error.message);
+
+    }
+
+}
+
+
+
 /* 6. MOSTRAR LIBROS */
 
 function mostrarLibros() {
@@ -538,9 +621,7 @@ async function mostrarBiblioteca() {
 
     await window.comprobarConexion();
 
-    actualizarEstadisticas();
-
-    mostrarLibros();
+    await cargarLibros();
 
 }
 
