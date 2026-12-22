@@ -610,6 +610,7 @@ async function guardarLibro(evento) {
         alert("¡Libro registrado correctamente!");
 
         cerrarFormulario();
+       await cargarLibros();
 
     } catch (error) {
         console.error("Error al registrar el libro:", error);
