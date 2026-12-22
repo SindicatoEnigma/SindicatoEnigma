@@ -334,7 +334,10 @@ function mostrarLibros() {
 function crearTarjeta(libro) {
 
     const tarjeta = document.createElement("article");
-    tarjeta.className = "tarjeta";
+    tarjeta.className = "tarjeta tarjetaInteractiva";
+
+    tarjeta.setAttribute("role", "button");
+    tarjeta.setAttribute("tabindex", "0");
 
     const titulo = document.createElement("h3");
     titulo.textContent = libro.titulo;
@@ -347,9 +350,95 @@ function crearTarjeta(libro) {
 
     tarjeta.append(titulo, autor, materia);
 
+    tarjeta.addEventListener("click", () => {
+        mostrarFicha(libro.id);
+    });
+
+    tarjeta.addEventListener("keydown", (evento) => {
+
+        if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            mostrarFicha(libro.id);
+        }
+
+    });
+
     return tarjeta;
 
 }
+
+
+/* MOSTRAR FICHA BIBLIOGRÁFICA */
+
+function mostrarFicha(id) {
+
+    const libro = biblioteca.libros.find(
+        libro => libro.id === id
+    );
+
+    if (!libro) {
+        alert("No se encontró la información del libro.");
+        return;
+    }
+
+    const contenedor = elementos.contenidoFicha;
+
+    contenedor.innerHTML = "";
+
+    // Título del expediente
+    const titulo = document.createElement("h2");
+    titulo.textContent = libro.titulo;
+
+    contenedor.appendChild(titulo);
+
+    // Datos bibliográficos
+    const datos = [
+        ["Autor", libro.autor],
+        ["Editorial", libro.editorial],
+        ["Año de publicación", libro.anio],
+        ["ISBN", libro.isbn],
+        ["Categoría", libro.materia],
+        ["Género", libro.genero],
+        ["Idioma", libro.idioma],
+        ["Clasificación Dewey", libro.clasificacion],
+        ["Palabras clave", libro.palabrasClave],
+        ["Ubicación física", libro.ubicacion],
+        ["Observaciones", libro.observaciones],
+        [
+            "Fecha de registro",
+            libro.fechaRegistro
+                ? new Date(libro.fechaRegistro).toLocaleDateString("es-MX")
+                : ""
+        ]
+    ];
+
+    // Construir los campos de la ficha
+    const ficha = document.createElement("dl");
+
+    datos.forEach(([etiqueta, valor]) => {
+
+        const termino = document.createElement("dt");
+        termino.textContent = etiqueta;
+
+        const descripcion = document.createElement("dd");
+        descripcion.textContent =
+            valor !== null && valor !== undefined && valor !== ""
+                ? valor
+                : "No especificado";
+
+        ficha.append(termino, descripcion);
+
+    });
+
+    contenedor.appendChild(ficha);
+
+    // Cambiar de colección a ficha
+    elementos.listaLibros.classList.add("oculto");
+    elementos.panelFicha.classList.remove("oculto");
+
+}
+
+
 
 
 function buscarLibros() {
@@ -445,6 +534,16 @@ function cerrarFormulario() {
     elementos.formularioRegistro.classList.add("oculto");
 
     elementos.formLibro.reset();
+
+}
+
+/* CERRAR FICHA BIBLIOGRÁFICA */
+
+function cerrarFicha() {
+
+    elementos.panelFicha.classList.add("oculto");
+
+    elementos.listaLibros.classList.remove("oculto");
 
 }
 
