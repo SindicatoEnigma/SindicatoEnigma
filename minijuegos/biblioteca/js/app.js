@@ -57,7 +57,8 @@ formLibro: $("formLibro"),
    panelFicha: $("panelFicha"),
 contenidoFicha: $("contenidoFicha"),
 btnVolverFicha: $("btnVolverFicha"),
-   btnEditarFicha: $("btnEditarFicha")
+   btnEditarFicha: $("btnEditarFicha"),
+   btnEliminarFicha: $("btnEliminarFicha")
    
 };
 
@@ -134,7 +135,11 @@ function configurarEventos() {
     "click",
     activarEdicion
 );
-   
+
+   elementos.btnEliminarFicha.addEventListener(
+    "click",
+    eliminarLibro
+);
    
 
 elementos.formLibro.addEventListener(
@@ -630,6 +635,59 @@ async function guardarEdicion(evento) {
 
 }
 
+
+async function eliminarLibro() {
+
+    const libro = biblioteca.libroSeleccionado;
+
+    if (!libro) {
+        alert("No hay ningún libro seleccionado.");
+        return;
+    }
+
+    const confirmar = confirm(
+        `¿Estás seguro de que deseas eliminar "${libro.titulo}"? Esta acción no se puede deshacer.`
+    );
+
+    if (!confirmar) {
+        return;
+    }
+
+    try {
+
+        const { data, error } = await window.supabaseClient.rpc(
+            "delete_book",
+            {
+                p_book_id: libro.id
+            }
+        );
+
+        if (error) {
+            throw error;
+        }
+
+        if (data !== true) {
+            throw new Error("No se pudo confirmar la eliminación.");
+        }
+
+        biblioteca.libroSeleccionado = null;
+
+        await cargarLibros();
+
+        cerrarFicha();
+
+        alert("¡Libro eliminado correctamente!");
+
+    } catch (error) {
+
+        console.error("Error al eliminar libro:", error);
+
+        alert(
+            "No se pudo eliminar el libro. Revisa la consola para conocer el error."
+        );
+
+    }
+}
 
 
 
