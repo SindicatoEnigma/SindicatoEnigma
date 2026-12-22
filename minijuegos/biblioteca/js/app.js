@@ -27,7 +27,6 @@ btnCerrarSesion: $("btnCerrarSesion"),
     btnBuscar: $("btnBuscar"),
 
     btnRegistro: $("btnRegistro"),
-    btnEscanear: $("btnEscanear"),
 
    formularioRegistro: $("formularioRegistro"),
 btnCerrarRegistro: $("btnCerrarRegistro"),
@@ -108,10 +107,6 @@ function configurarEventos() {
         registrarLibro
     );
 
-    elementos.btnEscanear.addEventListener(
-        "click",
-        escanearLibro
-    );
 
     elementos.ordenLibros.addEventListener(
         "change",
@@ -519,13 +514,7 @@ async function guardarLibro(evento) {
 
 /* 10. ESCÁNER PROVISIONAL */
 
-function escanearLibro() {
 
-    alert(
-        "El módulo de reconocimiento fotográfico se desarrollará próximamente."
-    );
-
-}
 
 
 
