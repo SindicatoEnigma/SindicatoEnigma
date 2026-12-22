@@ -123,6 +123,12 @@ function configurarEventos() {
     cerrarFormulario
 );
 
+   elementos.btnVolverFicha.addEventListener(
+    "click",
+    cerrarFicha
+);
+   
+
 elementos.formLibro.addEventListener(
     "submit",
     guardarLibro
