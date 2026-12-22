@@ -52,7 +52,12 @@ formLibro: $("formLibro"),
     totalCategorias: $("totalCategorias"),
 
     ordenLibros: $("ordenLibros"),
-    listaLibros: $("listaLibros")
+    listaLibros: $("listaLibros"), 
+
+   panelFicha: $("panelFicha"),
+contenidoFicha: $("contenidoFicha"),
+btnVolverFicha: $("btnVolverFicha")
+   
 };
 
 
