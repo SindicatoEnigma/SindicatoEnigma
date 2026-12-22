@@ -449,6 +449,189 @@ function mostrarFicha(id) {
 
 
 
+/* ACTIVAR FORMULARIO DE EDICIÓN */
+
+function activarEdicion() {
+
+    const libro = biblioteca.libroSeleccionado;
+
+    if (!libro) {
+        alert("No hay ningún libro seleccionado.");
+        return;
+    }
+
+    const contenedor = elementos.contenidoFicha;
+    contenedor.innerHTML = "";
+
+    const encabezado = document.createElement("h2");
+    encabezado.textContent = "Editar libro";
+
+    const formulario = document.createElement("form");
+    formulario.id = "formEdicion";
+
+    const campos = [
+        ["Título", "titulo"],
+        ["Autor", "autor"],
+        ["Editorial", "editorial"],
+        ["Año de publicación", "anio"],
+        ["ISBN", "isbn"],
+        ["Categoría", "materia"],
+        ["Género", "genero"],
+        ["Idioma", "idioma"],
+        ["Clasificación Dewey", "clasificacion"],
+        ["Palabras clave", "palabrasClave"],
+        ["Ubicación física", "ubicacion"],
+        ["Observaciones", "observaciones"]
+    ];
+
+    campos.forEach(([etiqueta, nombre]) => {
+
+        const grupo = document.createElement("div");
+
+        const label = document.createElement("label");
+        label.textContent = etiqueta;
+        label.htmlFor = "edicion_" + nombre;
+
+        let campo;
+
+        if (nombre === "observaciones") {
+            campo = document.createElement("textarea");
+            campo.rows = 4;
+        } else {
+            campo = document.createElement("input");
+            campo.type = nombre === "anio" ? "number" : "text";
+        }
+
+        campo.id = "edicion_" + nombre;
+        campo.name = nombre;
+        campo.value = libro[nombre] ?? "";
+
+        if (nombre === "titulo" || nombre === "autor") {
+            campo.required = true;
+        }
+
+        if (nombre === "anio") {
+            campo.min = 1;
+            campo.max = 2100;
+        }
+
+        grupo.append(label, campo);
+        formulario.appendChild(grupo);
+
+    });
+
+    const botonGuardar = document.createElement("button");
+    botonGuardar.type = "submit";
+    botonGuardar.textContent = "Guardar cambios";
+
+    const botonCancelar = document.createElement("button");
+    botonCancelar.type = "button";
+    botonCancelar.textContent = "Cancelar";
+
+    botonCancelar.addEventListener("click", () => {
+        mostrarFicha(libro.id);
+    });
+
+    formulario.append(botonGuardar, botonCancelar);
+
+    formulario.addEventListener("submit", guardarEdicion);
+
+    contenedor.append(encabezado, formulario);
+
+}
+
+
+
+/* GUARDAR MODIFICACIONES DEL LIBRO */
+
+async function guardarEdicion(evento) {
+
+    evento.preventDefault();
+
+    const libro = biblioteca.libroSeleccionado;
+
+    if (!libro) {
+        alert("No hay ningún libro seleccionado.");
+        return;
+    }
+
+    const formulario = evento.currentTarget;
+
+    const obtener = (nombre) =>
+        formulario.elements.namedItem(nombre).value.trim();
+
+    const titulo = obtener("titulo");
+    const autor = obtener("autor");
+
+    const anioTexto = obtener("anio");
+    const anio = anioTexto === "" ? null : Number(anioTexto);
+
+    if (!titulo || !autor) {
+        alert("El título y el autor son obligatorios.");
+        return;
+    }
+
+    if (anio !== null && (
+        !Number.isInteger(anio) ||
+        anio < 1 ||
+        anio > 2100
+    )) {
+        alert("Introduce un año válido.");
+        return;
+    }
+
+    const palabras = obtener("palabrasClave")
+        .split(",")
+        .map(palabra => palabra.trim())
+        .filter(Boolean);
+
+    const datos = {
+
+        p_book_id: libro.id,
+        p_title: titulo,
+        p_author: autor,
+        p_publisher: obtener("editorial"),
+        p_publication_year: anio,
+        p_isbn: obtener("isbn"),
+        p_category: obtener("materia"),
+        p_genre: obtener("genero"),
+        p_language: obtener("idioma") || "Español",
+        p_dewey: obtener("clasificacion"),
+        p_keywords: palabras,
+        p_location: obtener("ubicacion"),
+        p_observations: obtener("observaciones")
+
+    };
+
+    try {
+
+        const { data, error } = await window.supabaseClient
+            .rpc("update_book", datos);
+
+        if (error) {
+            throw error;
+        }
+
+        console.log("Libro actualizado:", data);
+
+        await cargarLibros();
+
+        mostrarFicha(libro.id);
+
+        alert("¡Libro actualizado correctamente!");
+
+    } catch (error) {
+
+        console.error("Error al actualizar el libro:", error);
+
+        alert("No se pudieron guardar los cambios: " + error.message);
+
+    }
+
+}
+
+
+
 
 function buscarLibros() {
 
