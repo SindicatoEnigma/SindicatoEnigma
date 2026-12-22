@@ -56,7 +56,8 @@ formLibro: $("formLibro"),
 
    panelFicha: $("panelFicha"),
 contenidoFicha: $("contenidoFicha"),
-btnVolverFicha: $("btnVolverFicha")
+btnVolverFicha: $("btnVolverFicha"),
+   btnEditarFicha: $("btnEditarFicha")
    
 };
 
@@ -65,7 +66,8 @@ btnVolverFicha: $("btnVolverFicha")
 
 const biblioteca = {
     libros: [],
-    busquedaActual: ""
+    busquedaActual: "",
+    libroSeleccionado: null
 };
 
 
@@ -127,6 +129,12 @@ function configurarEventos() {
     "click",
     cerrarFicha
 );
+
+   elementos.btnEditarFicha.addEventListener(
+    "click",
+    activarEdicion
+);
+   
    
 
 elementos.formLibro.addEventListener(
@@ -380,6 +388,7 @@ function mostrarFicha(id) {
         alert("No se encontró la información del libro.");
         return;
     }
+   biblioteca.libroSeleccionado = libro;
 
     const contenedor = elementos.contenidoFicha;
 
