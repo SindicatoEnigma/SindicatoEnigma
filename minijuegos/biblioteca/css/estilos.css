@@ -382,3 +382,12 @@ button:hover {
     margin-bottom: 20px;
     background: #444;
 }
+
+
+/* ENCABEZADOS DE LA FICHA BIBLIOGRÁFICA */
+
+#contenidoFicha dt {
+    color: #a83232;
+    font-weight: bold;
+}
+
