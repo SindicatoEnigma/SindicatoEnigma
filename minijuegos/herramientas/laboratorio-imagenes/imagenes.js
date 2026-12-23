@@ -33,6 +33,12 @@ const nombresGrupos = {
   gif: "GIF - Información",
   photoshop: "Photoshop",
   makerNotes: "Notas del fabricante",
+
+    mpf: "MPF - Imágenes múltiples",
+  mpfImage: "MPF - Información de imágenes adicionales",
+  Thumbnail: "Miniatura incrustada",
+  metadataRange: "Rangos de metadatos",
+  
   composite: "Datos calculados"
 };
 
@@ -182,7 +188,7 @@ function extraerGrupos(datos) {
 
       elementos.push([
         nombre,
-        obtenerValor(etiqueta)
+        formatearEtiqueta(etiqueta)
       ]);
     }
 
@@ -196,6 +202,51 @@ function extraerGrupos(datos) {
   }
 
   return grupos;
+}
+
+function formatearEtiqueta(etiqueta) {
+  if (!etiqueta || typeof etiqueta !== "object") {
+    return convertirValor(etiqueta);
+  }
+
+  const partes = [];
+
+  if (etiqueta.id !== undefined) {
+    partes.push("ID: " + etiqueta.id);
+  }
+
+  if (etiqueta.description !== undefined) {
+    partes.push(
+      "Descripción: " + convertirValor(etiqueta.description)
+    );
+  }
+
+  if (etiqueta.value !== undefined) {
+    partes.push(
+      "Valor original: " + convertirValor(etiqueta.value)
+    );
+  }
+
+  if (etiqueta.computed !== undefined) {
+    partes.push(
+      "Valor calculado: " + convertirValor(etiqueta.computed)
+    );
+  }
+
+  if (
+    etiqueta.attributes &&
+    typeof etiqueta.attributes === "object"
+  ) {
+    partes.push(
+      "Atributos: " + JSON.stringify(etiqueta.attributes)
+    );
+  }
+
+  if (partes.length === 0) {
+    return convertirValor(etiqueta);
+  }
+
+  return partes.join(" | ");
 }
 
 // Obtiene las dimensiones mediante el navegador.
@@ -229,8 +280,10 @@ async function analizarArchivo(archivo) {
   const buffer = await archivo.arrayBuffer();
 
   const datos = ExifReader.load(buffer, {
-    expanded: true
-  });
+  expanded: true,
+  includeUnknown: true,
+  computed: true
+});
 
   const url = URL.createObjectURL(archivo);
   const dimensiones = await obtenerDimensiones(url);
