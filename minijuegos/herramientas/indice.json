@@ -36,5 +36,19 @@
             "descripcion": "Analizador texto de imagenes.",
             "archivo": "minijuegos/herramientas/laboratorio-documentos/documentos.html"
         }
+        ,
+        {
+            "id": "labomagenes",
+            "titulo": "Laboratorio de Imagenes",
+            "descripcion": "Analizador de Metadatos.",
+            "archivo": "minijuegos/herramientas/laboratorio-documentos/documentos.html"
+        }
+        ,
+        {
+            "id": "labesteganografia",
+            "titulo": "Laboratorio de Esteganografia",
+            "descripcion": "Analizador de Imagenes.",
+            "archivo": "minijuegos/herramientas/laboratorio-documentos/documentos.html"
+        }
     ]
 }
