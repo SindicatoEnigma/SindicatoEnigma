@@ -41,14 +41,14 @@
             "id": "labomagenes",
             "titulo": "Laboratorio de Imagenes",
             "descripcion": "Analizador de Metadatos.",
-            "archivo": "minijuegos/herramientas/laboratorio-documentos/documentos.html"
+            "archivo": "minijuegos/herramientas/laboratorio-imagenes/imagenes.html"
         }
         ,
         {
             "id": "labesteganografia",
             "titulo": "Laboratorio de Esteganografia",
             "descripcion": "Analizador de Imagenes.",
-            "archivo": "minijuegos/herramientas/laboratorio-documentos/documentos.html"
+            "archivo": "minijuegos/herramientas/laboratorio-esteganografia/esteganografia.html"
         }
     ]
 }
