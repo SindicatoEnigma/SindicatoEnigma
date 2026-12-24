@@ -249,6 +249,70 @@ function formatearEtiqueta(etiqueta) {
   return partes.join(" | ");
 }
 
+
+// Interpreta comentarios EXIF que contienen JSON.
+function interpretarUserComment(etiqueta) {
+  const valor = obtenerValor(etiqueta);
+
+  if (typeof valor !== "string") {
+    return null;
+  }
+
+  let texto = valor.trim();
+
+  // Algunos comentarios EXIF contienen prefijos de codificación.
+  texto = texto.replace(/^(ASCII|UNICODE|JIS|UNDEFINED)\0*/i, "").trim();
+
+  // Comprueba si el contenido parece JSON.
+  if (!texto.startsWith("{") && !texto.startsWith("[")) {
+    return null;
+  }
+
+  try {
+    const objeto = JSON.parse(texto);
+
+    if (!objeto || typeof objeto !== "object") {
+      return null;
+    }
+
+    const elementos = [];
+
+    function recorrerObjeto(datos, prefijo = "") {
+      for (const [clave, contenido] of Object.entries(datos)) {
+        const nombre = prefijo
+          ? prefijo + " / " + clave
+          : clave;
+
+        if (
+          contenido &&
+          typeof contenido === "object" &&
+          !Array.isArray(contenido)
+        ) {
+          recorrerObjeto(contenido, nombre);
+        } else if (Array.isArray(contenido)) {
+          elementos.push([
+            nombre,
+            contenido.map(convertirValor).join(", ")
+          ]);
+        } else {
+          elementos.push([
+            nombre,
+            convertirValor(contenido)
+          ]);
+        }
+      }
+    }
+
+    recorrerObjeto(objeto);
+
+    return elementos;
+
+  } catch (error) {
+    return null;
+  }
+}
+
+
 // Obtiene las dimensiones mediante el navegador.
 function obtenerDimensiones(url) {
   return new Promise(resolve => {
@@ -379,6 +443,23 @@ function generarInforme(resultado, contenedor) {
     );
   }
 
+  
+  // Interpretación de comentarios EXIF estructurados.
+  const comentarioEXIF = datos.exif?.UserComment;
+
+  if (comentarioEXIF) {
+    const interpretacion = interpretarUserComment(comentarioEXIF);
+
+    if (interpretacion && interpretacion.length > 0) {
+      crearGrupo(
+        contenedor,
+        "Interpretación de procedencia y edición",
+        interpretacion
+      );
+    }
+  }
+
+
   const grupos = extraerGrupos(datos);
 
   for (const grupo of grupos) {
@@ -400,6 +481,15 @@ function generarInforme(resultado, contenedor) {
   return [
     "LABORATORIO DE IMÁGENES - SINDICATO ENIGMA",
     ...resumen.map(item => item[0] + ": " + item[1]),
+
+    
+    ...(comentarioEXIF
+      ? interpretarUserComment(comentarioEXIF)?.flatMap(item => [
+          "Procedencia y edición - " + item[0] + ": " + item[1]
+        ]) || []
+      : []),
+
+    
     gps
       ? "GPS: " + gps.latitud + ", " + gps.longitud
       : "GPS: No disponible",
